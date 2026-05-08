@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKANG MUSICBOX - Karaoke Box Bình Thạnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e91e8c;
+      --primary-dark: #c4156e;
+      --accent: #ff6b35;
+      --dark: #0d0d1a;
+      --dark2: #1a1a2e;
+      --light: #f5f5f5;
+      --text: #ffffff;
+      --text-dim: #b0b0c0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13,13,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(233,30,140,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(255,107,53,0.1) 0%, transparent 60%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to top, var(--dark), transparent);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(233,30,140,0.15);
+      border: 1px solid rgba(233,30,140,0.4);
+      color: var(--primary);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(233,30,140,0.4); }
+    .btn-secondary {
+      border: 2px solid rgba(255,255,255,0.15);
+      color: var(--text);
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 4px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .feature-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(233,30,140,0.4); }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(233,30,140,0.15), rgba(255,107,53,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── PRICING ── */
+    .pricing { background: var(--dark2); border-radius: 32px; padding: 80px 48px; text-align: center; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px; }
+    .price-card {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 36px 24px;
+    }
+    .price-card.popular {
+      border-color: var(--primary);
+      position: relative;
+    }
+    .price-card.popular::before {
+      content: 'PHỔ BIẾN NHẤT';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+    .price-amount { font-size: 3rem; font-weight: 900; color: var(--primary); }
+    .price-amount small { font-size: 1rem; color: var(--text-dim); font-weight: 400; }
+    .price-label { font-weight: 700; font-size: 1rem; margin: 8px 0 20px; }
+    .price-features { list-style: none; text-align: left; }
+    .price-features li {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      gap: 10px;
+    }
+    .price-features li::before { content: '✓'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+
+    /* ── LOCATIONS ── */
+    .locations { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; }
+    .location-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .location-card:hover { border-color: rgba(233,30,140,0.4); }
+    .location-map {
+      width: 100%;
+      height: 180px;
+      background: #1e1e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+    .location-info { padding: 28px; }
+    .location-info h3 { font-weight: 700; margin-bottom: 8px; }
+    .location-info p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; margin-bottom: 6px; }
+    .location-info a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .location-badge {
+      display: inline-block;
+      background: rgba(233,30,140,0.12);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    /* ── HOURS ── */
+    .hours-section { background: var(--dark2); border-radius: 24px; padding: 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-top: 50px; }
+    .hours-info h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+    .hours-info p { color: var(--text-dim); }
+    .hours-shifts { display: flex; gap: 24px; }
+    .shift {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 20px 28px;
+      text-align: center;
+    }
+    .shift-time { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+    .shift-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 4px; }
+
+    /* ── CONTACT ── */
+    .contact-section { text-align: center; padding-bottom: 120px; }
+    .contact-section .section-desc { margin: 0 auto 40px; }
+    .contact-hotline {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 24px 0;
+    }
+    .contact-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--primary); font-weight: 700; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .locations { grid-template-columns: 1fr; }
+      .pricing { padding: 60px 24px; }
+      .hours-section { padding: 32px 24px; }
+      .hero-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">AKANG MUSICBOX</div>
+    <ul class="nav-links">
+      <li><a href="#features">Điểm nổi bật</a></li>
+      <li><a href="#pricing">Bảng giá</a></li>
+      <li><a href="#locations">Địa điểm</a></li>
+      <li><a href="#contact" class="nav-cta">Đặt phòng ngay</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Karaoke Box · Bình Thạnh</div>
+      <h1>Hát <span>Karaoke</span><br>Thả Ga Không Chờ</h1>
+      <p>Không gian riêng tư,隔音效果好, nhạc cực chất, giá siêu hời. Đến là hát — không cần hẹn trước cũng được!</p>
+      <div class="hero-btns">
+        <a href="tel:0846274274" class="btn-primary">📞 Gọi đặt phòng</a>
+        <a href="#pricing" class="btn-secondary">Xem bảng giá</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Cơ sở toàn quốc</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">29K</div>
+          <div class="stat-label">Giá từ / giờ</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">03h</div>
+          <div class="stat-label">Mở đến khuya</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-tag">Điểm nổi bật</div>
+    <h2 class="section-title">Tại sao chọn AKANG?</h2>
+    <p class="section-desc">AKANG MusicBox mang đến trải nghiệm karaoke hoàn toàn khác — riêng tư, hiện đại, và cực kỳ affordable.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔇</div>
+        <h3>隔音 — Cách âm chuẩn</h3>
+        <p>Phòng cách âm chuyên dụng, hát max volume cũng không ảnh hưởng ai xung quanh. Thỏa sứcquẩy!</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎵</div>
+        <h3>Nhạc cực chất, có lời</h3>
+        <p>Hơn 100,000 bài hát, luôn cập nhật hits mới. Có lời bài hát hiển thị trên màn hình lớn.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Giá siêu hời</h3>
+        <p>Từ 29K/giờ — rẻ hơn nhiều so với karaoke truyền thống. Không phụ phí, không phí dịch vụ ẩn.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Đặt phòng dễ dàng</h3>
+        <p>Gọi hotline 0846.274.274 hoặc đến trực tiếp. Không cần hẹn trước, có phòng ngay.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎤</div>
+        <h3>Trang thiết bị cao cấp</h3>
+        <p>Loa JBL, mic không dây Shure, màn hình 4K — thiết bị âm thanh hàng đầu cho trải nghiệm pro.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚗</div>
+        <h3>Đỗ xe tiện lợi</h3>
+        <p>Mặt bằng rộng rãi, đỗ xe thoải mái — thuận tiện cho cả nhóm bạn đông người.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="pricing">
+      <div class="section-tag">Bảng giá</div>
+      <h2 class="section-title">Giá cả minh bạch</h2>
+      <p class="section-desc" style="margin: 0 auto;">Không phí ẩn, không phụ thu. Giá niêm yết là giá cuối cùng bạn trả.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-amount">29K <small>/giờ</small></div>
+          <div class="price-label">Giờ thường</div>
+          <ul class="price-features">
+            <li>Phòng cá nhân / cặp đôi</li>
+            <li>Đầy đủ thiết bị âm thanh</li>
+            <li>Nhạc có lời</li>
+            <li>Không phụ phí</li>
+          </ul>
+        </div>
+        <div class="price-card popular">
+          <div class="price-amount">49K <small>/giờ</small></div>
+          <div class="price-label">Giờ cao điểm</div>
+          <ul class="price-features">
+            <li>Phòng nhóm (4-8 người)</li>
+            <li>Đầy đủ thiết bị âm thanh</li>
+            <li>Nhạc có lời + video 4K</li>
+            <li>Không phụ phí</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-amount">79K <small>/giờ</small></div>
+          <div class="price-label">Phòng VIP</div>
+          <ul class="price-features">
+            <li>Phòng lớn (8-15 người)</li>
+            <li>Loa JBL + mic Shure</li>
+            <li> ánh sáng chuyên nghiệp</li>
+            <li>Không phụ phí</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section id="locations">
+    <div class="section-tag">Địa điểm</div>
+    <h2 class="section-title">3 cơ sở tại Sài Gòn</h2>
+
+    <div class="locations">
+      <div class="location-card">
+        <div class="location-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.5!2d106.71!3d10.81!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317528!2s274+Ung+V%C4%83n+Khi%C3%AAm!5e0!3m2!1svi!2s!4" width="100%" height="180" style="border:0" loading="lazy"></iframe>
+        </div>
+        <div class="location-info">
+          <span class="location-badge">CS2 — MỚI</span>
+          <h3>274 Ung Văn Khiêm</h3>
+          <p>Phường 25, Quận Bình Thạnh, TP.HCM</p>
+          <p>📞 <a href="tel:0846274274">0846.274.274</a></p>
+        </div>
+      </div>
+
+      <div class="location-card">
+        <div class="location-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919!2d106.83!3d10.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174!2s70%2F17+T%C3%B4+K%C3%BD!5e0!3m2!1svi!2s!4" width="100%" height="180" style="border:0" loading="lazy"></iframe>
+        </div>
+        <div class="location-info">
+          <span class="location-badge">CS1</span>
+          <h3>70/17 Tô Ký</h3>
+          <p>Quận 12, TP.HCM (Đối diện công ty may Thuận Phương)</p>
+          <p>📞 <a href="tel:0523170170">0523.170.170</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section>
+    <div class="hours-section">
+      <div class="hours-info">
+        <h3>🕐 Giờ hoạt động</h3>
+        <p>Đến là hát — không cần đặt trước!</p>
+      </div>
+      <div class="hours-shifts">
+        <div class="shift">
+          <div class="shift-time">10h – 15h</div>
+          <div class="shift-label">Ca 1</div>
+        </div>
+        <div class="shift">
+          <div class="shift-time">20h – 03h</div>
+          <div class="shift-label">Ca 2</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="section-tag">Liên hệ</div>
+    <h2 class="section-title">Sẵn sàng hát chưa?</h2>
+    <p class="section-desc">Gọi hotline hoặc đến trực tiếp. Không cần hẹn!</p>
+    <div class="contact-hotline">📞 0846.274.274</div>
+    <div class="contact-actions">
+      <a href="tel:0846274274" class="btn-primary">📞 Gọi ngay</a>
+      <a href="https://m.me/akang.musicbox" target="_blank" class="btn-secondary">💬 Messenger</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo" style="margin-bottom: 12px;">AKANG MUSICBOX</div>
+    <p>© 2026 AKANG MusicBox. Made with 🎤 in Sài Gòn</p>
+  </footer>
+
+</body>
+</html>
